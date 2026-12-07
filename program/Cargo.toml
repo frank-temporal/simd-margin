@@ -1,0 +1,19 @@
+[package]
+name = "simd-margin-program"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pinocchio = { version = "=0.11.2", default-features = false, features = ["cpi"] }
+svm-intrinsics = { path = "../../svm-vec/svm-intrinsics" }
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+panic = "abort"
+
+[workspace]
